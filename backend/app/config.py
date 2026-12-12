@@ -10,7 +10,7 @@ class Configuracion(BaseSettings):
     database_url: str = ""
     gemini_api_key: str = ""
     gemini_modelo_embeddings: str = "gemini-embedding-001"
-    gemini_modelo_generacion: str = "gemini-2.5-flash"
+    gemini_modelo_generacion: str = "gemini-3.5-flash-lite"
     dimension_embeddings: int = 768
 
     tamano_fragmento: int = 1000
