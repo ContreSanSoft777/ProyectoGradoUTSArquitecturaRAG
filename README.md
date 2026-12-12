@@ -18,7 +18,7 @@ Navegador (Next.js) ──HTTP──► API (FastAPI, Python) ──► Supabase
 | 2. Backend de indexación | `backend/app/services/` (`extraccion.py`, `fragmentacion.py`, `indexacion.py`) |
 | 3. Motor RAG con citación | `backend/app/services/rag.py`, endpoint `POST /consultas` |
 | 4. Interfaz web | `frontend/` |
-| 5. Validación con métricas | `backend/evaluacion/` (P@k, R@k, MRR, tiempos) |
+| 5. Validación con métricas | `backend/evaluacion/` (corpus de prueba, 74 preguntas, P@k, R@k, MRR, tiempos). Guía: [docs/guia-evaluacion.md](docs/guia-evaluacion.md) |
 
 Ver [docs/arquitectura.md](docs/arquitectura.md) para los diagramas.
 

@@ -1,4 +1,4 @@
-"""Objetivo 5: métricas de recuperación (P@k, R@k, MRR)."""
+"""Objetivo 5: métricas de recuperación (P@k, R@k, MRR, Acierto@k)."""
 from collections.abc import Sequence
 
 
@@ -23,6 +23,11 @@ def rango_reciproco(recuperados: Sequence[str], relevantes: set[str]) -> float:
         if r in relevantes:
             return 1.0 / posicion
     return 0.0
+
+
+def acierto_en_k(recuperados: Sequence[str], relevantes: set[str], k: int) -> int:
+    """1 si al menos un relevante aparece en los k primeros, 0 si no (Hit@k)."""
+    return int(any(r in relevantes for r in recuperados[:k]))
 
 
 def promedio(valores: Sequence[float]) -> float:
