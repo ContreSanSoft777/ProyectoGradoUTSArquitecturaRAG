@@ -70,8 +70,8 @@ uvicorn app.main:app --reload
 
 Prueba en el navegador:
 
-- http://localhost:8000/salud → debe responder `{"api":"ok","base_de_datos":"ok"}`.
-- http://localhost:8000/docs → documentación interactiva (Swagger) de todos los endpoints.
+- http://127.0.0.1:8000/salud → debe responder `{"api":"ok","base_de_datos":"ok"}`.
+- http://127.0.0.1:8000/docs → documentación interactiva (Swagger) de todos los endpoints.
 
 Deja esta terminal abierta.
 
@@ -115,3 +115,5 @@ Para la validación del objetivo 5, crea tu propio CSV con **50 o más preguntas
 | El documento queda en *Error* con "no tiene texto extraíble" | Es un PDF escaneado (imagen). Por ahora no hay OCR. |
 | Error 404 / "model not found" de Gemini | Revisa en AI Studio el nombre vigente del modelo y cámbialo en `GEMINI_MODELO_GENERACION` del `.env`. |
 | La interfaz dice "No se pudo conectar con el backend" | El backend no está corriendo en el puerto 8000. |
+| Al preguntar sale *"Failed to fetch"* o *"No se pudo conectar con el backend"* | 1) Verifica que `frontend/.env.local` diga `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000` y reinicia `npm run dev`. 2) Prueba la pregunta directamente en http://127.0.0.1:8000/docs → `POST /consultas` → *Try it out*: ahí se ve el error real. 3) Mira la terminal de uvicorn. |
+| La pregunta responde error 429 | Se agotó la cuota gratuita de Gemini: espera un minuto o cambia `GEMINI_MODELO_GENERACION` en el `.env`. |

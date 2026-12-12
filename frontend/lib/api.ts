@@ -1,4 +1,4 @@
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 export type Documento = {
   id: string;
@@ -29,6 +29,16 @@ export type RespuestaRAG = {
   tiempos_ms: { recuperacion: number; generacion: number; total: number };
 };
 
+// fetch lanza TypeError ("Failed to fetch") cuando no hay conexión con el backend.
+function sinConexion(err: unknown): never {
+  if (err instanceof TypeError) {
+    throw new Error(
+      `No se pudo conectar con el backend (${API}). Revisa que uvicorn esté corriendo y mira su terminal por errores.`,
+    );
+  }
+  throw err;
+}
+
 async function manejar<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let detalle = res.statusText;
@@ -55,5 +65,7 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pregunta, k }),
-    }).then(manejar<RespuestaRAG>),
+    })
+      .catch(sinConexion)
+      .then(manejar<RespuestaRAG>),
 };

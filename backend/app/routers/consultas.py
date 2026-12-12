@@ -1,9 +1,14 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.db import conexion
 from app.dependencias import empresa_actual
+from app.services.gemini import ErrorGemini
 from app.services.rag import responder
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/consultas", tags=["consultas"])
 
@@ -15,10 +20,17 @@ class Pregunta(BaseModel):
 
 @router.post("")
 def preguntar(datos: Pregunta, empresa_id: str = Depends(empresa_actual)):
+    # Todos los errores se convierten en HTTPException para que la respuesta lleve las
+    # cabeceras CORS y la interfaz muestre el mensaje (si no, el navegador dice "Failed to fetch").
     try:
         r = responder(empresa_id, datos.pregunta, datos.k)
+    except ErrorGemini as error:
+        raise HTTPException(429 if error.codigo == 429 else 502, str(error))
     except RuntimeError as error:
         raise HTTPException(500, str(error))
+    except Exception as error:
+        log.exception("Error inesperado al responder la consulta")
+        raise HTTPException(500, f"Error interno: {type(error).__name__}: {error}")
     return {
         "consulta_id": r.consulta_id,
         "respuesta": r.respuesta,
