@@ -100,10 +100,10 @@ Abre http://localhost:3000.
 ```powershell
 cd backend
 python -m pytest                                  # pruebas unitarias
-python -m evaluacion.evaluar evaluacion/preguntas_ejemplo.csv --k 5
+python -m evaluacion.evaluar evaluacion/banco_preguntas.csv --limite 3   # prueba corta
 ```
 
-Para la validación del objetivo 5, crea tu propio CSV con **50 o más preguntas** (mismo formato que `preguntas_ejemplo.csv`, separado por `;`) sobre los documentos de prueba. El script imprime P@k, R@k, MRR y el tiempo promedio, y guarda un CSV con una fila por pregunta; las columnas `fidelidad` y `cita_correcta` se califican a mano.
+La validación completa del objetivo 5 (corpus de prueba, 74 preguntas, calificación manual, búsqueda manual y tablas del capítulo 5) está explicada paso a paso en [guia-evaluacion.md](guia-evaluacion.md).
 
 ## Problemas comunes
 
