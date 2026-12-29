@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { api, type RespuestaRAG } from "@/lib/api";
+import TextoMarkdown from "@/components/TextoMarkdown";
 
 export default function PaginaPreguntar() {
   const [pregunta, setPregunta] = useState("");
@@ -43,7 +44,7 @@ export default function PaginaPreguntar() {
       {resultado && (
         <>
           <article className="tarjeta">
-            <p className="respuesta">{resultado.respuesta}</p>
+            <TextoMarkdown className="respuesta" texto={resultado.respuesta} />
             <small>
               Tiempo: {resultado.tiempos_ms.total} ms (búsqueda {resultado.tiempos_ms.recuperacion} ms,
               generación {resultado.tiempos_ms.generacion} ms)

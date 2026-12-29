@@ -12,7 +12,11 @@ button:disabled { background: #9db8e3; cursor: default; }
 .enlace { background: none; color: #1f6feb; padding: 0; text-align: left; }
 .tarjeta { background: #fff; border: 1px solid #e1e5eb; border-radius: 8px; padding: 16px; margin: 16px 0; }
 .formulario { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; }
-.respuesta { white-space: pre-wrap; line-height: 1.5; margin-top: 0; }
+.respuesta { line-height: 1.5; }
+.respuesta > :first-child { margin-top: 0; }
+.respuesta p { margin: 0 0 10px; }
+.respuesta ul, .respuesta ol { margin: 0 0 10px; padding-left: 22px; }
+.respuesta li { margin-bottom: 4px; }
 .fuentes { list-style: none; padding: 0; }
 .fuentes li { background: #fff; border: 1px solid #e1e5eb; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
 .fuentes li.usada { border-left: 4px solid #2da44e; }
